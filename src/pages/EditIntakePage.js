@@ -4,7 +4,7 @@ import * as api from '../services/api';
 
 function EditIntakePage() {
   const [quantity, setQuantity] = useState('');
-  const { id } = useParams(); // Gets the 'id' from the URL (e.g., /edit/123)
+  const { id } = useParams(); 
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -23,7 +23,7 @@ function EditIntakePage() {
     e.preventDefault();
     try {
       await api.updateIntake(id, { quantity: Number(quantity) });
-      navigate('/dashboard'); // Go back to dashboard after successful update
+      navigate('/dashboard'); 
     } catch (err) {
       console.error('Failed to update intake:', err);
     }

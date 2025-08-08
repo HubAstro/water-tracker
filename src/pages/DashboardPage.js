@@ -11,7 +11,7 @@ function DashboardPage() {
 
   const fetchIntakes = async (currentPage = 0) => {
     try {
-      const response = await api.getIntakes(currentPage, 5); // 5 items per page
+      const response = await api.getIntakes(currentPage, 1);
       setPage(response.data);
     } catch (err) {
       console.error('Failed to fetch intakes:', err);
@@ -28,7 +28,7 @@ function DashboardPage() {
     try {
       await api.addIntake({ quantity: Number(quantity) });
       setQuantity('');
-      fetchIntakes(); // Refresh the list to show the new entry
+      fetchIntakes(); 
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to add intake.');
     }
@@ -37,7 +37,7 @@ function DashboardPage() {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this entry?')) {
       await api.deleteIntake(id);
-      fetchIntakes(page.number); // Refresh the list on the current page
+      fetchIntakes(page.number);
     }
   };
 

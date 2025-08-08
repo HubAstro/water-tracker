@@ -1,11 +1,9 @@
 import axios from 'axios';
 
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8080/api', // Your Spring Boot API base URL
+  baseURL: 'http://localhost:8080/api', 
 });
 
-// This is a "request interceptor". It runs before every API call.
-// It automatically adds the JWT token to the 'Authorization' header if it exists.
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -19,11 +17,11 @@ apiClient.interceptors.request.use(
   }
 );
 
-// --- AUTH ENDPOINTS ---
+
 export const register = (userData) => apiClient.post('/auth/register', userData);
 export const login = (credentials) => apiClient.post('/auth/login', credentials);
 
-// --- WATER INTAKE ENDPOINTS ---
+
 export const addIntake = (intakeData) => apiClient.post('/water', intakeData);
 export const getIntakes = (page = 0, size = 5) => apiClient.get(`/water?page=${page}&size=${size}`);
 export const getIntakeById = (id) => apiClient.get(`/water/${id}`);
